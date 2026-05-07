@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Izmenite lične podatke</title>
+    <link rel="stylesheet" th:href="@{/css/profil.css}">
+</head>
+<body>
+<header>
+    <h1>SHABTravel</h1>
+</header>
+
+<nav th:replace="~{fragments/nav :: nav}"></nav>
+
+<h2 class="shabtravel">Izmenite lične podatke</h2>
+
+<form action="/profil" method="post">
+    <label for="adresa_klijenta">Unesite novu adresu: </label>
+    <input type="text" name="adresa_klijenta" id="adresa_klijenta"><br>
+    <label for="broj_telefona">Unesite novi broj telefona: </label>
+    <input type="text" name="broj_telefona" id="broj_telefona"><br>
+    <label for="email">Unesite novi E-mail: </label>
+    <input type="text" name="email" id="email"><br>
+    <input type="submit" name="izmeni" value="Izmeni">
+
+    <p id="notification"
+       th:if="${notifikacija}"
+       th:text="${notifikacija}"
+       th:classappend="${notifikacijaTip}"></p>
+</form>
+
+<table th:if="${klijent}">
+    <tr>
+        <th>JMBG</th>
+        <th>Ime klijenta</th>
+        <th>Prezime klijenta</th>
+        <th>Adresa klijenta</th>
+        <th>Broj telefona</th>
+        <th>E-mail</th>
+    </tr>
+    <tr>
+        <td th:text="${klijent.jmbg}"></td>
+        <td th:text="${klijent.imeKlijenta}"></td>
+        <td th:text="${klijent.prezimeKlijenta}"></td>
+        <td th:text="${klijent.adresaKlijenta}"></td>
+        <td th:text="${klijent.brojTelefona}"></td>
+        <td th:text="${klijent.email}"></td>
+    </tr>
+</table>
+</body>
+</html>

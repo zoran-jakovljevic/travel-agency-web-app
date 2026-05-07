@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Prijavi se</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+    <form action="/login" method="post">
+        <h1>Prijavi se</h1>
+        <label for="email">Email:</label>
+        <input type="text" name="email" id="email">
+
+        <label for="lozinka">Lozinka:</label>
+        <input type="password" name="lozinka" id="lozinka">
+
+        <input type="submit" name="prijava" value="Prijavi se">
+
+        <a href="/registracija">
+            <input type="button" name="registracija" value="Registruj se">
+        </a>
+
+        <p class="error" th:if="${poruka}" th:text="${poruka}"></p>
+    </form>
+</body>
+</html>

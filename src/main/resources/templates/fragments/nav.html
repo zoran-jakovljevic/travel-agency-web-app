@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Fragment: navigacija -->
+<nav th:fragment="nav">
+    <a th:href="@{/pocetna}">Početna</a>
+    <a th:href="@{/ponuda}">Katalog</a>
+    <a th:href="@{/rezervacije}">Rezervacije</a>
+    <a th:href="@{/profil}">Izmenite podatke</a>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+</body>
+</html>
