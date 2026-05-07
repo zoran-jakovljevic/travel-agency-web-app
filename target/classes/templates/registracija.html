@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registracija</title>
+    <link rel="stylesheet" th:href="@{/css/registracija.css}">
+</head>
+<body>
+    <form action="/registracija" method="post">
+        <h1>Registruj se</h1>
+        <table>
+            <tr>
+                <td><label for="ime_klijenta">Ime: </label></td>
+                <td><input type="text" name="ime_klijenta" id="ime_klijenta"></td>
+            </tr>
+            <tr>
+                <td><label for="prezime_klijenta">Prezime: </label></td>
+                <td><input type="text" name="prezime_klijenta" id="prezime_klijenta"></td>
+            </tr>
+            <tr>
+                <td><label for="adresa_klijenta">Adresa: </label></td>
+                <td><input type="text" name="adresa_klijenta" id="adresa_klijenta"></td>
+            </tr>
+            <tr>
+                <td><label for="broj_telefona">Broj telefona: </label></td>
+                <td><input type="number" name="broj_telefona" id="broj_telefona"></td>
+            </tr>
+            <tr>
+                <td><label for="email">E-mail: </label></td>
+                <td><input type="text" name="email" id="email"></td>
+            </tr>
+            <tr>
+                <td><label for="JMBG">JMBG: </label></td>
+                <td><input type="text" name="JMBG" id="JMBG"></td>
+            </tr>
+            <tr>
+                <td><label for="lozinka">Lozinka: </label></td>
+                <td><input type="password" name="lozinka" id="lozinka"></td>
+            </tr>
+        </table>
+        <input type="submit" value="Registruj se">
+        <a href="/login"><input type="button" value="Povratak na login" name="povratak_btn"></a>
+
+        <p class="greska" th:if="${greska}" th:text="${greska}"></p>
+    </form>
+</body>
+</html>

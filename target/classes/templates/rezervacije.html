@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezervacije</title>
+    <link rel="stylesheet" th:href="@{/css/rezervacije.css}">
+</head>
+<body>
+<header>
+    <h1>SHABTravel</h1>
+</header>
+
+<nav th:replace="~{fragments/nav :: nav}"></nav>
+
+<h1 class="shabtravel">Rezervacije</h1>
+
+<p th:if="${successMsg}" style="color:green; text-align:center;" th:text="${successMsg}"></p>
+
+<table th:if="${not #lists.isEmpty(rezervacije)}">
+    <tr>
+        <th>Sifra rezervacije</th>
+        <th>Sifra kataloga</th>
+        <th>Akcije</th>
+    </tr>
+    <tr th:each="rez : ${rezervacije}">
+        <td th:text="${rez.sifraRezervacije}"></td>
+        <td th:text="${rez.sifraKataloga}"></td>
+        <td>
+            <form class="klasa" action="/obrisi_rezervaciju" method="post">
+                <input type="hidden" name="sifra_rezervacije" th:value="${rez.sifraRezervacije}"/>
+                <input type="hidden" name="sifra_kataloga" th:value="${rez.sifraKataloga}"/>
+                <input type="submit" name="otkazi" value="Otkazi rezervaciju"/>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p th:if="${#lists.isEmpty(rezervacije)}"
+   style="color:red; text-align:center;">
+    Osoba sa JMBG: <span th:text="${jmbg}"></span> nema ništa rezervisano
+</p>
+</body>
+</html>

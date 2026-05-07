@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${grad}">Destinacija</title>
+    <link rel="stylesheet" th:href="@{/css/destinacija.css}">
+    <style>
+        table {border-collapse: collapse; width: 80%; margin: 20px auto;}
+        th, td {border: 1px solid #ddd; padding: 8px; text-align: left;}
+        th {background-color: #4caf50; color: white;}
+        form {padding: 10px; margin: 10px auto; text-align: center;}
+        button {padding: 7px; background-color: #4caf50; color: white; border: #4caf50; border-radius: 10%;}
+    </style>
+</head>
+<body>
+<header>
+    <h1>SHABTravel</h1>
+</header>
+
+<nav th:replace="~{fragments/nav :: nav}"></nav>
+
+<p th:if="${successMsg}" style="color:green; text-align:center;" th:text="${successMsg}"></p>
+
+<table th:if="${not #lists.isEmpty(ponude)}">
+    <tr>
+        <th>Sifra kataloga</th>
+        <th>Naziv hotela</th>
+        <th>Destinacija</th>
+        <th>Datum polaska</th>
+        <th>Datum dolaska</th>
+        <th>Cena</th>
+        <th>Rezervisi</th>
+    </tr>
+    <tr th:each="ponuda : ${ponude}">
+        <td th:text="${ponuda.sifraKataloga}"></td>
+        <td th:text="${ponuda.hotel.nazivHotela}"></td>
+        <td th:text="${ponuda.hotel.grad}"></td>
+        <td th:text="${ponuda.datumPolaska}"></td>
+        <td th:text="${ponuda.datumDolaska}"></td>
+        <td th:text="${ponuda.cena}"></td>
+        <td>
+            <form th:action="@{/destinacije/{grad}/rezervisi(grad=${grad})}" method="post">
+                <input type="hidden" name="sifra_kataloga" th:value="${ponuda.sifraKataloga}">
+                <button type="submit" class="rezervisi">Rezervisi</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p th:if="${#lists.isEmpty(ponude)}"
+   th:text="'Nema dostupnih ponuda za ' + ${grad} + '!'">
+</p>
+</body>
+</html>

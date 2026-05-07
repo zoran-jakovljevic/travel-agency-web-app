@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ponuda</title>
+    <link rel="stylesheet" th:href="@{/css/ponuda.css}">
+</head>
+<body>
+<header>
+    <h1>SHABTravel</h1>
+</header>
+
+<nav th:replace="~{fragments/nav :: nav}"></nav>
+
+<table>
+    <tr>
+        <th><a th:href="@{/destinacije/RIM}"><img th:src="@{/images/rim3.jpg}" alt="Rim"></a></th>
+        <th><a th:href="@{/destinacije/BEC}"><img th:src="@{/images/bec2.jpg}" alt="Bec"></a></th>
+        <th><a th:href="@{/destinacije/FIRENCA}"><img th:src="@{/images/firenca2.jpg}" alt="Firenca"></a></th>
+        <th><a th:href="@{/destinacije/BERLIN}"><img th:src="@{/images/berlin2.jpg}" alt="Berlin"></a></th>
+    </tr>
+    <tr>
+        <td>Rim</td>
+        <td>Bec</td>
+        <td>Firenca</td>
+        <td>Berlin</td>
+    </tr>
+    <tr>
+        <th><a th:href="@{/destinacije/BARSELONA}"><img th:src="@{/images/barselona2.jpg}" alt="Barselona"></a></th>
+        <th><a th:href="@{/destinacije/PARIZ}"><img th:src="@{/images/pariz4.jpg}" alt="Pariz"></a></th>
+        <th><a th:href="@{/destinacije/ISTANBUL}"><img th:src="@{/images/istanbul2.jpg}" alt="Istanbul"></a></th>
+        <th><a th:href="@{/destinacije/BUDIMPESTA}"><img th:src="@{/images/budimpesta2.jpg}" alt="Budimpesta"></a></th>
+    </tr>
+    <tr>
+        <td>Barselona</td>
+        <td>Pariz</td>
+        <td>Istanbul</td>
+        <td>Budimpesta</td>
+    </tr>
+</table>
+</body>
+</html>

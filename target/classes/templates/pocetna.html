@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turistička Agencija</title>
+    <link rel="stylesheet" th:href="@{/css/pocetna.css}">
+</head>
+<body>
+<header>
+    <h1>SHABTravel</h1>
+</header>
+
+<nav th:replace="~{fragments/nav :: nav}"></nav>
+
+<div class="main-container">
+    <div class="description">
+        <h2>Dobrodošli u SHABTravel</h2>
+        <p>
+            SHABTravel, vaša kapija ka nezaboravnim avanturama i putovanjima širom sveta!
+            Uz stručnost i predanost našeg tima, garantujemo vam iskustvo koje će probuditi
+            sva vaša čula. Otkrijte destinacije prepune čuda, doživite lokalnu kulturu u
+            njenom punom sjaju, i stvarajte uspomene koje će trajati čitav život. Mi smo
+            više od turističke agencije; mi smo putovanje samo za vas, prilagođeno vašim
+            snovima. Dobrodošli u svet SHABTravel, gde avantura počinje!
+        </p>
+        <img th:src="@{/images/pocetna.jpg}" alt="Turistička agencija">
+    </div>
+</div>
+</body>
+</html>
